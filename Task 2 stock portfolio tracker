@@ -1,0 +1,32 @@
+stocks = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOGL": 150,
+    "MSFT": 400,
+    "AMZN": 190
+}
+
+total = 0
+
+print("Stock Portfolio Tracker")
+print("Available stocks:", list(stocks.keys()))
+
+n = int(input("How many stocks do you want to buy? "))
+
+for i in range(n):
+    name = input("Enter stock name: ").upper()
+    quantity = int(input("Enter quantity: "))
+
+    if name in stocks:
+        value = stocks[name] * quantity
+        total += value
+        print(name, "Investment:", value)
+    else:
+        print("Stock not available!")
+
+print("Total Investment:", total)
+
+with open("portfolio.txt", "w") as file:
+    file.write("Total Investment: " + str(total))
+
+print("Result saved to portfolio.txt")
